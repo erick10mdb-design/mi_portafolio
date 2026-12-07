@@ -1,0 +1,15 @@
+CÓMO AGREGAR ARCHIVOS PDF
+
+1. Copia el archivo PDF de tu evidencia dentro de esta carpeta.
+2. Abre el archivo public/evidencias/archivos.json.
+3. Busca el bloque que tenga esta misma carpeta y agrega un elemento dentro de "archivos":
+
+   {
+     "nombre": "Reporte de práctica 1",
+     "archivo": "reporte-practica-1.pdf"
+   }
+
+4. El valor de "archivo" debe coincidir exactamente con el nombre del PDF.
+5. Guarda los cambios y ejecuta npm run build para actualizar el sitio.
+
+Los documentos aparecerán en el apartado 6.Proyectos con enlaces para abrirlos y descargarlos.

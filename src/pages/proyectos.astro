@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import manifest from "../../public/evidencias/archivos.json";
+const projects = [
+  { n: "01", title: "Lotería interactiva mazahua", type: "Sistemas embebidos · Python", desc: "Prototipo que relaciona tarjetas RFID con palabras en mazahua y su significado en español. Integra un ESP32, lector MFRC522 y una interfaz en Python para mostrar la información y apoyar la difusión cultural.", skills: ["ESP32", "RFID", "Python", "Tkinter"], evidence: "loteria-mazahua" },
+  { n: "02", title: "API de películas con FastAPI", type: "Backend · APIs", desc: "API para organizar información de películas y géneros. El siguiente paso es conectar el backend existente con una interfaz Astro para presentar los datos de manera clara.", skills: ["Python", "FastAPI", "JSON", "API REST"], evidence: "api-peliculas" },
+  { n: "03", title: "Sitio Nissan Skyline GT-R", type: "Frontend · Sitio informativo", desc: "Sitio web temático con secciones de historia, versiones, galería y acerca de. El proyecto permite practicar componentes, navegación, diseño adaptable y organización de contenido.", skills: ["Astro", "TypeScript", "Tailwind CSS"], evidence: "nissan-skyline" },
+  { n: "04", title: "Prácticas de redes en Packet Tracer", type: "Redes · Conectividad", desc: "Configuración de routers y computadoras de distintas áreas, direccionamiento IP y pruebas de ping para verificar la comunicación entre redes.", skills: ["IPv4", "Routers", "Ping", "Packet Tracer"], evidence: "redes" },
+  { n: "05", title: "Diseño de bases de datos con MySQL", type: "Datos · SQL", desc: "Prácticas de creación de bases de datos, tablas y consultas SQL, utilizando herramientas de MySQL y XAMPP para gestionar información.", skills: ["MySQL", "SQL", "XAMPP", "Modelado"], evidence: "mysql" },
+  { n: "06", title: "Sensor de distancia con ESP32", type: "IoT · Electrónica", desc: "Práctica de lectura de distancia y presentación de valores, con la idea de consultar los datos desde una interfaz web adaptable a dispositivos móviles.", skills: ["ESP32", "Sensor", "Serial", "Web"], evidence: "sensor-distancia" }
+];
+const projectsWithEvidence = projects.map((project) => ({
+  ...project,
+  pdfs: manifest.evidencias.find((item) => item.carpeta === project.evidence)?.archivos ?? []
+}));
+---
+<BaseLayout title="6.Proyectos | Portafolio de evidencias">
+  <section class="page-hero"><div class="container"><span class="eyebrow">Trabajo técnico</span><h1>6.Proyectos</h1><p>Proyectos y prácticas que reflejan mi aprendizaje en programación, desarrollo web, hardware, redes y bases de datos.</p></div></section>
+  <section class="content-section"><div class="container">
+    <div class="note print-help" style="margin-bottom:24px">En cada proyecto encontrarás sus documentos PDF. Para agregar evidencias, coloca los archivos en <code>public/evidencias/</code> y registra sus nombres en <code>public/evidencias/archivos.json</code>.</div>
+    <div class="print-actions"><button class="button button-primary" onclick="window.print()">Exportar / Guardar como PDF</button></div>
+    <div class="grid">
+      {projectsWithEvidence.map((project) => (
+        <article class="card project-card">
+          <span class="project-number">PROYECTO {project.n}</span>
+          <h3>{project.title}</h3>
+          <p><strong>{project.type}</strong></p>
+          <p style="margin-top:10px">{project.desc}</p>
+          <div class="profile-tags">{project.skills.map((skill) => <span>{skill}</span>)}</div>
+          <div class="evidence-area">
+            <h4>Documentos PDF</h4>
+            {project.pdfs.length ? (
+              <ul class="pdf-list">
+                {project.pdfs.map((file) => (
+                  <li><span class="pdf-icon">PDF</span><a href={`/evidencias/${project.evidence}/${file.archivo}`} target="_blank" rel="noopener">{file.nombre}</a><a class="pdf-download" href={`/evidencias/${project.evidence}/${file.archivo}`} download>Descargar</a></li>
+                ))}
+              </ul>
+            ) : (
+              <p class="empty-evidence">Aún no hay archivos PDF agregados a este proyecto.</p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div></section>
+</BaseLayout>

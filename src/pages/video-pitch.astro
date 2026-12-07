@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Video Pitch | Portafolio de evidencias" description="Presentación personal y profesional en video.">
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Presentación personal</span>
+        <h1>Video Pitch</h1>
+        <p>En este apartado presento mi video pitch.</p>
+      </div>
+      <div class="pitch-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/ienCckMcS2g"
+            title="Video Pitch"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="pitch-help">Reproduce aquí mi video pitch.</p>
+      </div>
+    </div>
+  </section>
+  <style>
+    .pitch-card { max-width: 900px; margin: 2rem auto 0; padding: 1.25rem; background: var(--surface, #fff); border: 1px solid var(--border, #dce3eb); border-radius: 1rem; box-shadow: 0 12px 30px rgba(16,36,58,.08); }
+    .video-frame { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 9 / 16; overflow: hidden; background: #101820; border-radius: .75rem; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .pitch-help { margin: 1rem 0 0; color: var(--muted, #526174); font-size: .95rem; text-align: center; }
+    @media (max-width: 640px) { .pitch-card { padding: .75rem; } .video-frame { max-width: 100%; } }
+  </style>
+</BaseLayout>

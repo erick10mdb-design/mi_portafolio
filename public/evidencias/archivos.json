@@ -1,0 +1,44 @@
+{
+  "evidencias": [
+    {
+      "carpeta": "loteria-mazahua",
+      "proyecto": "Lotería interactiva mazahua",
+      "archivos": []
+    },
+    {
+      "carpeta": "api-peliculas",
+      "proyecto": "API de películas con FastAPI",
+      "archivos": []
+    },
+    {
+      "carpeta": "nissan-skyline",
+      "proyecto": "Sitio Nissan Skyline GT-R",
+      "archivos": []
+    },
+    {
+      "carpeta": "redes",
+      "proyecto": "Prácticas de redes en Packet Tracer",
+      "archivos": []
+    },
+    {
+      "carpeta": "mysql",
+      "proyecto": "Diseño de bases de datos con MySQL",
+      "archivos": []
+    },
+    {
+      "carpeta": "sensor-distancia",
+      "proyecto": "Sensor de distancia con ESP32",
+      "archivos": []
+    },
+    {
+      "carpeta": "identidad-profesional",
+      "proyecto": "Identidad profesional",
+      "archivos": []
+    },
+    {
+      "carpeta": "desarrollo-personal",
+      "proyecto": "Desarrollo personal",
+      "archivos": []
+    }
+  ]
+}
